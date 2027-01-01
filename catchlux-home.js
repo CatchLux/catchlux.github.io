@@ -88,6 +88,13 @@ document.querySelectorAll("[data-show-until]").forEach(el=>{
   el.hidden=luxembourgToday()>el.dataset.showUntil;
 });
 
+const newYearSession=document.querySelector("#new-year-session");
+const nextSession=sessions.find(([date])=>isCurrentOrFutureSession(date));
+if(newYearSession && nextSession){
+  const label=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Luxembourg",weekday:"long",day:"numeric",month:"long"}).format(new Date(nextSession[0]+"T12:00:00Z"));
+  newYearSession.textContent="Next session: "+label+", 19:30. Beginners welcome.";
+}
+
 let dropdownDay="";
 function refreshMondayDates(){
   if(!mondaySelect) return;

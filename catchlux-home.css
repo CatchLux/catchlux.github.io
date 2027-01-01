@@ -48,14 +48,35 @@
 }
 
 /* New Year campaign: banner above the header and note in the join section. */
-.new-year-banner{
-  display:block;padding:10px 4%;
-  background:var(--pink);color:var(--navy-deep);
-  text-align:center;text-decoration:none;font-size:.95rem;font-weight:500;line-height:1.45;
+.new-year-banner{display:block;padding:20px 0;background:var(--pink);color:var(--navy-deep);text-decoration:none}
+.new-year-inner{width:min(1160px,92%);margin:auto;display:flex;align-items:center;gap:22px}
+.new-year-ball{
+  width:60px;height:60px;flex-shrink:0;
+  stroke:var(--navy-deep);stroke-width:3;stroke-linecap:round;
+  animation:new-year-bounce .7s ease-in-out .5s 4 alternate;
 }
-.new-year-banner strong{display:inline-block;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.new-year-banner:hover strong{text-decoration-thickness:2px}
-.new-year-banner:focus-visible{outline-color:var(--navy);outline-offset:-4px}
+.new-year-ball circle{fill:#fff}
+.new-year-text{flex:1;font-weight:600;line-height:1.4}
+.new-year-text strong{display:block;font-size:clamp(1.5rem,3.1vw,2.35rem);font-weight:800;line-height:1.1;letter-spacing:-.035em;margin-bottom:5px}
+.new-year-cta{
+  flex-shrink:0;padding:15px 28px;border-radius:999px;
+  background:var(--navy-deep);color:#fff;font-size:1.05rem;font-weight:700;text-align:center;
+  transition:transform .22s ease,background .22s ease;
+}
+.new-year-banner:hover .new-year-cta{transform:translateY(-2px);background:var(--navy)}
+.new-year-banner:focus-visible{outline-color:var(--navy);outline-offset:-5px}
+@keyframes new-year-bounce{to{transform:translateY(-12px) rotate(40deg)}}
+@media(max-width:720px){
+  .new-year-banner{padding:16px 0}
+  .new-year-inner{flex-wrap:wrap;gap:12px 14px}
+  .new-year-ball{width:46px;height:46px}
+  .new-year-text{font-size:.86rem}
+  .new-year-cta{width:100%;padding:11px 20px}
+}
+@media(prefers-reduced-motion:reduce){
+  .new-year-ball{animation:none}
+  .new-year-cta{transition:none}
+}
 .join-copy .new-year-note{margin:4px 0 20px;padding:18px 20px;border-radius:18px;background:#fff;border:1px solid var(--line)}
 .new-year-note strong{display:block;color:var(--navy)}
 .new-year-banner[hidden],.join-copy .new-year-note[hidden]{display:none}
