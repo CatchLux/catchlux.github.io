@@ -83,6 +83,11 @@ function isCurrentOrFutureSession(date){
   return date>=luxembourgToday() && sessions.some(([session,disabled])=>session===date && !disabled);
 }
 
+// Seasonal content disappears after its data-show-until date (Luxembourg time).
+document.querySelectorAll("[data-show-until]").forEach(el=>{
+  el.hidden=luxembourgToday()>el.dataset.showUntil;
+});
+
 let dropdownDay="";
 function refreshMondayDates(){
   if(!mondaySelect) return;

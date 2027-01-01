@@ -46,3 +46,16 @@
     background:linear-gradient(0deg,rgba(5,41,90,.96) 0%,rgba(5,41,90,.72) 52%,rgba(5,41,90,.02) 100%);
   }
 }
+
+/* New Year campaign: banner above the header and note in the join section. */
+.new-year-banner{
+  display:block;padding:10px 4%;
+  background:var(--pink);color:var(--navy-deep);
+  text-align:center;text-decoration:none;font-size:.95rem;font-weight:500;line-height:1.45;
+}
+.new-year-banner strong{display:inline-block;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.new-year-banner:hover strong{text-decoration-thickness:2px}
+.new-year-banner:focus-visible{outline-color:var(--navy);outline-offset:-4px}
+.join-copy .new-year-note{margin:4px 0 20px;padding:18px 20px;border-radius:18px;background:#fff;border:1px solid var(--line)}
+.new-year-note strong{display:block;color:var(--navy)}
+.new-year-banner[hidden],.join-copy .new-year-note[hidden]{display:none}
