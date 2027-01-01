@@ -52,10 +52,8 @@
 .new-year-inner{width:min(1160px,92%);margin:auto;display:flex;align-items:center;gap:22px}
 .new-year-ball{
   width:60px;height:60px;flex-shrink:0;
-  stroke:var(--navy-deep);stroke-width:3;stroke-linecap:round;
   animation:new-year-bounce .7s ease-in-out .5s 4 alternate;
 }
-.new-year-ball circle{fill:#fff}
 .new-year-text{flex:1;font-weight:600;line-height:1.4}
 .new-year-text strong{display:block;font-size:clamp(1.5rem,3.1vw,2.35rem);font-weight:800;line-height:1.1;letter-spacing:-.035em;margin-bottom:5px}
 .new-year-cta{
